@@ -1,0 +1,12 @@
+{
+  "dependencies": {
+    "formidable": "^3.5.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  },
+  "scripts": {
+    "dev": "nodemon server.js"
+  }
+}

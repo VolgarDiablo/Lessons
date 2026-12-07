@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <form>
+      <label for="firstName">
+        Your name
+        <input id="firstName" name="firstName" type="text" />
+        <p class="field-error" data-field="firstName"></p>
+      </label>
+      <label class="large-label" for="secondName">
+        Your surname
+        <input id="secondName" name="secondName" type="text" />
+        <p class="field-error" data-field="secondName"></p>
+      </label>
+      <label class="large-label" for="email">
+        Your email
+        <input id="email" name="email" type="text" />
+        <p class="field-error" data-field="email"></p>
+      </label>
+      <label class="large-label" for="password">
+        Your password
+        <input id="password" name="password" type="password" />
+        <p class="field-error" data-field="password"></p>
+      </label>
+      <label class="large-label" for="confirmedPassword">
+        Your confirmed password
+        <input
+          id="confirmedPassword"
+          name="confirmedPassword"
+          type="password"
+        />
+        <p class="field-error" data-field="confirmedPassword"></p>
+      </label>
+      <div>
+        <label for="file">
+          Choose a file:
+
+          <input
+            type="file"
+            id="file"
+            name="file"
+            accept=".jpg, .jpeg, .png, .webp"
+          />
+          <p class="field-error" data-field="file"></p>
+        </label>
+        <img id="preview" alt="" />
+        <label for="fileSize">Total size:</label>
+        <output id="fileSize">0</output>
+      </div>
+      <div>
+        <button>Submit</button>
+      </div>
+    </form>
+    <script src="./sctipts.js"></script>
+  </body>
+</html>
