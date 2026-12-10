@@ -34,50 +34,50 @@ function sendJson(res, status, data) {
 
 http
   .createServer((req, res) => {
-    if (req.method !== "POST" || req.url !== "/upload") {
-      sendJson(res, 404, { error: "Not found" });
+    if (req.method === "POST" && req.url === "/upload") {
+      function firstValue(list) {
+        if (!list || !list[0]) {
+          return "";
+        }
+        return list[0];
+      }
+
+      const parser = formidable({});
+
+      parser.parse(req, (error, fields) => {
+        if (error) {
+          sendJson(res, 400, { errors: { form: "Could not read the form" } });
+          return;
+        }
+
+        const formFields = {
+          firstName: firstValue(fields.firstName),
+          secondName: firstValue(fields.secondName),
+          email: firstValue(fields.email),
+          password: firstValue(fields.password),
+          confirmedPassword: firstValue(fields.confirmedPassword),
+        };
+
+        const parsed = Form.safeParse(formFields);
+
+        if (!parsed.success) {
+          const flat = z.flattenError(parsed.error);
+          const errors = {};
+
+          for (const field in flat.fieldErrors) {
+            errors[field] = flat.fieldErrors[field][0];
+          }
+
+          sendJson(res, 400, { errors });
+          return;
+        }
+
+        sendJson(res, 200, { ok: true });
+      });
       return;
     }
 
-    function firstValue(list) {
-      if (!list || !list[0]) {
-        return "";
-      }
-      return list[0];
-    }
-
-    const parser = formidable({});
-
-    parser.parse(req, (error, fields) => {
-      if (error) {
-        sendJson(res, 400, { errors: { form: "Could not read the form" } });
-        return;
-      }
-
-      const formFields = {
-        firstName: firstValue(fields.firstName),
-        secondName: firstValue(fields.secondName),
-        email: firstValue(fields.email),
-        password: firstValue(fields.password),
-        confirmedPassword: firstValue(fields.confirmedPassword),
-      };
-
-      const parsed = Form.safeParse(formFields);
-
-      if (!parsed.success) {
-        const flat = z.flattenError(parsed.error);
-        const errors = {};
-
-        for (const field in flat.fieldErrors) {
-          errors[field] = flat.fieldErrors[field][0];
-        }
-
-        sendJson(res, 400, { errors });
-        return;
-      }
-
-      sendJson(res, 200, { ok: true });
-    });
+    sendJson(res, 404, { error: "Not found" });
   })
   .listen(PORT, () => {
     console.log(`Server is running on ${PORT}`);
